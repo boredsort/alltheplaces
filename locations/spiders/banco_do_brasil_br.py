@@ -23,7 +23,6 @@ class BancoDoBrasilBRSpider(Spider):
     name = "banco_do_brasil_br"
     item_attributes = {"brand": "Banco do Brasil", "brand_wikidata": "Q610817"}
     custom_settings = {"USER_AGENT": BROWSER_DEFAULT}  # Cloudflare serves an HTML challenge to non-browser UAs
-    requires_proxy = "BR"  # Cloudflare also blocks data-centre IPs (CI fetch gets the challenge)
 
     async def start(self) -> AsyncIterator[Any]:
         yield JsonRequest(url=f"{API_BASE}/todosOsPontos/{POINT_TYPES}/0?page=1&limit=1000")
