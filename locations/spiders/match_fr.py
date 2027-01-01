@@ -13,7 +13,6 @@ class MatchFRSpider(JSONBlobSpider):
     item_attributes = {"brand": "Match", "brand_wikidata": "Q513977"}
     start_urls = ["https://api-drive.drive.supermarchesmatch.fr/api/v2/sites/search?allsites=true"]
     locations_key = "data"
-    requires_proxy = True
 
     def pre_process_data(self, feature):
         feature.update(feature.pop("site"))
